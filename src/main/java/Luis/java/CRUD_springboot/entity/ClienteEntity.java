@@ -1,6 +1,7 @@
 package Luis.java.CRUD_springboot.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,13 +14,15 @@ public class ClienteEntity {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE,
-	generator = "cliente_seq")
+	generator = "clinete_seq")
 	@SequenceGenerator(
 			name = "cliente_seq",
 			sequenceName = "CLIENTE_SEQ",
 			allocationSize = 1
 			)
+	@Column(name = "cliente_id")
 	private Long id;
+	@Column(name = "nombre")
 	private String name;
 	private String lastName;
 	private int age;

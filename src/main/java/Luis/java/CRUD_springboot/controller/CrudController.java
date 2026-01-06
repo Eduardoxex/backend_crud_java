@@ -44,7 +44,7 @@ public class CrudController {
 	
 	@PutMapping("clientes/{id}")
 	public ModeloCliente putCliente(@PathVariable Long id, @RequestBody ModeloCliente cliente) throws Exception {
-		ModeloCliente respuesta = service.putCLiente(id, cliente);
+		ModeloCliente respuesta = service.putCliente(id, cliente);
 		if(respuesta != null) {
 		return respuesta;
 		}else {

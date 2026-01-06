@@ -26,13 +26,13 @@ public class ServicioCliente {
 		
 		ClienteEntity guardado = repository.save(entidad);
 		
-		//ComvertirModel(guardado);
-		return model;
+		return convertirModel(guardado);
+
 	}
 	
-	public ModeloCliente putCLiente(Long id, ModeloCliente model) {
+	public ModeloCliente putCliente(Long id, ModeloCliente model) {
 		
-		ClienteEntity entidad = repository.getById(id);
+		ClienteEntity entidad = repository.findById(id).orElseThrow(() -> new RuntimeException("No tenemos ningun registro con ese ID"));
 		
 		entidad.setAge(model.getAge());
 		entidad.setName(model.getName());
@@ -42,12 +42,34 @@ public class ServicioCliente {
 		
 		ClienteEntity actualizado = repository.save(entidad);
 		
-		//return convertiModel(actualizado);
+		return convertirModel(actualizado);
 		
-		return model;
+	}
+	
+	public String deleteCliente(Long id) {
+	
+			if(repository.existsById(id)) {
+				repository.deleteById(id);
+				return String.format("El objeto %s fue eliminado perfectamente.", id);
+
+			}else {
+				return String.format("No tenemos un objeto %s registrado.", id);
+			}
+		
 	}
 	
 	
-	//public convertirModel() {}
+	private ModeloCliente  convertirModel(ClienteEntity enty) {
+		
+		ModeloCliente modelo  = new ModeloCliente();
+		
+		modelo.setAge(enty.getAge());
+		modelo.setEmail(enty.getEmail());
+		modelo.setLastName(enty.getLastName());
+		modelo.setName(enty.getName());
+		modelo.setPhone(enty.getPhone());
+		
+		return modelo;
+	}
 
 }

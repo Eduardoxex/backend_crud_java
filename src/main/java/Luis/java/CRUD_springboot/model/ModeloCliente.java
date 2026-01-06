@@ -9,7 +9,7 @@ public class ModeloCliente {
 	private String phone;
 	private String email;
 	
-	private ModeloCliente() {
+	public ModeloCliente() {
 		
 	}
 	
@@ -39,7 +39,7 @@ public class ModeloCliente {
 	}
 	
 	public void setEmail(String email) {
-		if(email != null || email == "" || email == " ") {
+		if(email == null || email.trim().isEmpty()) {
 			throw new IllegalArgumentException(String.format("El email no puede ser nulo: %s", email));
 		}else {
 		this.email = email;
