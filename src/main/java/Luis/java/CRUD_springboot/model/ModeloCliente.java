@@ -3,6 +3,7 @@ package Luis.java.CRUD_springboot.model;
 
 public class ModeloCliente {
 	
+	private Long id;
 	private String name;
 	private String lastName;
 	private int age;
@@ -67,6 +68,15 @@ public class ModeloCliente {
 	
 	public String getEmail() {
 		return this.email;
+	}
+	
+	
+	public void setID(Long id) {
+		this.id = id;
+	}
+	
+	public Long getID() {
+		return this.id;
 	}
 
 	

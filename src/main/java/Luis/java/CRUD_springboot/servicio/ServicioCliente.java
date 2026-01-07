@@ -1,5 +1,7 @@
 package Luis.java.CRUD_springboot.servicio;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import Luis.java.CRUD_springboot.repository.ClienteRepository;
 import Luis.java.CRUD_springboot.entity.ClienteEntity;
@@ -58,11 +60,35 @@ public class ServicioCliente {
 		
 	}
 	
+	public ModeloCliente getCliente(Long id) {
+		ClienteEntity cliente  = repository.findById(id).orElseThrow(() -> new RuntimeException("No encontramos nada conese ID"));
+		
+		return convertirModel(cliente);
+		
+	}
+	
+	
+	public List<ModeloCliente> getTodosLosClientes() {
+		return repository.findAll().stream().map(this::convertirModel).toList();
+	}
+	
+public List<ModeloCliente> getClienteByName(String name) {
+		
+		List<ModeloCliente> cliente = repository.findByName(name).stream().map(this::convertirModel).toList();
+		if(!(cliente.isEmpty())) {
+			return cliente;
+			
+		}else {
+			throw new RuntimeException(String.format("No encontramos ningun usuario con ese nombre", name));
+		}
+	}
+	
 	
 	private ModeloCliente  convertirModel(ClienteEntity enty) {
 		
 		ModeloCliente modelo  = new ModeloCliente();
 		
+		modelo.setID(enty.getID());
 		modelo.setAge(enty.getAge());
 		modelo.setEmail(enty.getEmail());
 		modelo.setLastName(enty.getLastName());

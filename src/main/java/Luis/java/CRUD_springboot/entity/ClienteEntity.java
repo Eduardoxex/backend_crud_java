@@ -57,6 +57,10 @@ public class ClienteEntity {
 		return this.email;
 	}
 	
+	public Long getID() {
+		return this.id;
+	}
+	
 	
 	
 	public ClienteEntity() {}
