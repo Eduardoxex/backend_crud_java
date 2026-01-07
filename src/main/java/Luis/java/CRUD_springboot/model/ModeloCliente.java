@@ -3,13 +3,14 @@ package Luis.java.CRUD_springboot.model;
 
 public class ModeloCliente {
 	
+	private Long id;
 	private String name;
 	private String lastName;
 	private int age;
 	private String phone;
 	private String email;
 	
-	private ModeloCliente() {
+	public ModeloCliente() {
 		
 	}
 	
@@ -39,7 +40,7 @@ public class ModeloCliente {
 	}
 	
 	public void setEmail(String email) {
-		if(email != null || email == "" || email == " ") {
+		if(email == null || email.trim().isEmpty()) {
 			throw new IllegalArgumentException(String.format("El email no puede ser nulo: %s", email));
 		}else {
 		this.email = email;
@@ -67,6 +68,15 @@ public class ModeloCliente {
 	
 	public String getEmail() {
 		return this.email;
+	}
+	
+	
+	public void setID(Long id) {
+		this.id = id;
+	}
+	
+	public Long getID() {
+		return this.id;
 	}
 
 	

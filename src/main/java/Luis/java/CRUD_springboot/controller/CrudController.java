@@ -1,6 +1,9 @@
 package Luis.java.CRUD_springboot.controller;
+import Luis.java.CRUD_springboot.entity.ClienteEntity;
 import Luis.java.CRUD_springboot.model.*;
 import Luis.java.CRUD_springboot.servicio.ServicioCliente;
+
+import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,14 +25,28 @@ public class CrudController {
 	}
 	
 	@GetMapping("clientes/{id}")
-	public String getCliente(@PathVariable int id) {
-		return Integer.toString(id);
+	public ModeloCliente getCliente(@PathVariable Long id) {
+		if(id == null || id == 0){
+			throw new IllegalArgumentException("El ID no puede estar enty, por favor ingrese el ID correspondiente.");
+			
+		}
+		return service.getCliente(id);
 	}
 	
 	@GetMapping("clientes")
-	public String getClienteName() {
+	public List<ModeloCliente> getClientes() {
 		
-		return "hh";
+		return service.getTodosLosClientes();
+	}
+	
+	@GetMapping("clientes/nombre/{nombre}")
+	public List<ModeloCliente> getClientesNombre(@PathVariable String nombre) throws Exception {
+		
+		if(nombre == null || nombre.trim().isEmpty()) {
+			throw new Exception("El nombre que ingresas no puede ser nulo");
+		}
+		
+		return service.getClienteByName(nombre);
 	}
 	
 	@PostMapping("clientes")
@@ -44,7 +61,7 @@ public class CrudController {
 	
 	@PutMapping("clientes/{id}")
 	public ModeloCliente putCliente(@PathVariable Long id, @RequestBody ModeloCliente cliente) throws Exception {
-		ModeloCliente respuesta = service.putCLiente(id, cliente);
+		ModeloCliente respuesta = service.putCliente(id, cliente);
 		if(respuesta != null) {
 		return respuesta;
 		}else {
@@ -54,8 +71,10 @@ public class CrudController {
 	}
 	
 	@DeleteMapping("cliente/{id}")
-	public String cDeleteCliente(@PathVariable int id) {
-		return "aa";
+	public String cDeleteCliente(@PathVariable Long id) {
+		
+		
+		return service.deleteCliente(id);
 	}
 
 }
